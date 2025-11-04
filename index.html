@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Financial Dashboard | Live Market Intelligence</title>
+    <style>
+        /* Premium Financial Dashboard Design System */
+        :root {
+            /* Primitive Color Tokens */
+            --color-white: rgba(255, 255, 255, 1);
+            --color-black: rgba(0, 0, 0, 1);
+            --color-cream-50: rgba(252, 252, 249, 1);
+            --color-cream-100: rgba(255, 255, 253, 1);
+            --color-gray-200: rgba(245, 245, 245, 1);
+            --color-gray-300: rgba(167, 169, 169, 1);
+            --color-gray-400: rgba(119, 124, 124, 1);
+            --color-slate-500: rgba(98, 108, 113, 1);
+            --color-brown-600: rgba(94, 82, 64, 1);
+            --color-charcoal-700: rgba(31, 33, 33, 1);
+            --color-charcoal-800: rgba(38, 40, 40, 1);
+            --color-slate-900: rgba(19, 52, 59, 1);
+            --color-teal-300: rgba(50, 184, 198, 1);
+            --color-teal-400: rgba(45, 166, 178, 1);
+            --color-teal-500: rgba(33, 128, 141, 1);
+            --color-teal-600: rgba(29, 116, 128, 1);
+            --color-teal-700: rgba(26, 104, 115, 1);
+            --color-red-400: rgba(255, 84, 89, 1);
+            --color-red-500: rgba(192, 21, 47, 1);
+            --color-orange-400: rgba(230, 129, 97, 1);
+            --color-orange-500: rgba(168, 75, 47, 1);
+
+            /* Premium Financial Dashboard Colors */
+            --color-success: #10B981;
+            --color-success-light: #34D399;
+            --color-error: #EF4444;
+            --color-error-light: #F87171;
+            --color-bg-dark: #0F172A;
+            --color-bg-navy: #1a1f3a;
+            --color-card-dark: #1E293B;
+            --color-border-dark: #334155;
+            --color-accent-blue: #3B82F6;
+            --color-text-primary: #F8FAFC;
+            --color-text-muted: #94A3B8;
+
+            /* RGB versions */
+            --color-gray-400-rgb: 119, 124, 124;
+            --color-teal-300-rgb: 50, 184, 198;
+            --color-gray-300-rgb: 167, 169, 169;
+            --color-gray-200-rgb: 245, 245, 245;
+
+            /* Typography */
+            --font-family-base: "FKGroteskNeue", "Geist", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            --font-size-xs: 11px;
+            --font-size-sm: 12px;
+            --font-size-base: 14px;
+            --font-size-md: 14px;
+            --font-size-lg: 16px;
+            --font-size-xl: 18px;
+            --font-size-2xl: 20px;
+            --font-size-3xl: 24px;
+            --font-size-4xl: 30px;
+            --font-weight-normal: 400;
+            --font-weight-medium: 500;
+            --font-weight-semibold: 550;
+            --font-weight-bold: 600;
+            --line-height-tight: 1.2;
+            --line-height-normal: 1.5;
+
+            /* Spacing */
+            --space-4: 4px;
+            --space-6: 6px;
+            --space-8: 8px;
+            --space-12: 12px;
+            --space-16: 16px;
+            --space-20: 20px;
+            --space-24: 24px;
+            --space-32: 32px;
+
+            /* Border Radius */
+            --radius-sm: 6px;
+            --radius-base: 8px;
+            --radius-md: 10px;
+            --radius-lg: 12px;
+
+            /* Shadows */
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.24);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+
+            /* Animation */
+            --duration-fast: 150ms;
+            --duration-normal: 250ms;
+            --ease-standard: cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @font-face {
+            font-family: 'FKGroteskNeue';
+            src: url('https://r2cdn.perplexity.ai/fonts/FKGroteskNeue.woff2') format('woff2');
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-family-base);
+            background: linear-gradient(135deg, #0F172A 0%, #1a1f3a 100%);
+            color: var(--color-text-primary);
+            line-height: var(--line-height-normal);
+            font-size: var(--font-size-base);
+            -webkit-font-smoothing: antialiased;
+            min-height: 100vh;
+        }
+
+        /* Header */
+        .header {
+            background: rgba(30, 41, 59, 0.95);
+            backdrop-filter: blur(10px);
+            padding: var(--space-24) var(--space-32);
+            border-bottom: 1px solid rgba(59, 130, 246, 0.3);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .header h1 {
+            font-size: var(--font-size-4xl);
+            font-weight: var(--font-weight-bold);
+            color: var(--color-text-primary);
+            letter-spacing: -1px;
+            background: linear-gradient(135deg, #3B82F6 0%, #10B981 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: var(--space-24);
+        }
+
+        /* Section */
+        .section {
+            margin-bottom: var(--space-32);
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--space-24);
+            padding-bottom: var(--space-16);
+            border-bottom: 2px solid rgba(59, 130, 246, 0.2);
+        }
+
+        .section-title {
+            font-size: var(--font-size-3xl);
+            font-weight: var(--font-weight-bold);
+            color: var(--color-text-primary);
+            letter-spacing: -0.5px;
+        }
+
+        .last-updated {
+            font-size: var(--font-size-sm);
+            color: var(--color-gray-300);
+            display: flex;
+            align-items: center;
+            gap: var(--space-8);
+        }
+
+        .update-indicator {
+            width: 8px;
+            height: 8px;
+            background-color: var(--color-success);
+            border-radius: 50%;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+
+        /* News Cards */
+        .news-grid {
+            display: grid;
+            gap: var(--space-20);
+        }
+
+        .news-card {
+            background: linear-gradient(135deg, rgba(30, 41, 59, 0.8) 0%, rgba(51, 65, 85, 0.6) 100%);
+            border-radius: var(--radius-lg);
+            padding: var(--space-24);
+            border-left: 4px solid var(--color-accent-blue);
+            border-top: 1px solid rgba(59, 130, 246, 0.2);
+            border-right: 1px solid rgba(59, 130, 246, 0.1);
+            border-bottom: 1px solid rgba(59, 130, 246, 0.1);
+            transition: all var(--duration-normal) var(--ease-standard);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .news-card:hover {
+            border-left-color: var(--color-teal-300);
+            box-shadow: 0 8px 25px rgba(59, 130, 246, 0.15);
+            transform: translateY(-2px);
+        }
+
+        .news-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: var(--space-16);
+            gap: var(--space-12);
+        }
+
+        .news-headline {
+            font-size: var(--font-size-xl);
+            font-weight: var(--font-weight-bold);
+            color: var(--color-text-primary);
+            cursor: pointer;
+            flex: 1;
+            line-height: 1.4;
+            transition: color var(--duration-fast) var(--ease-standard);
+        }
+
+        .news-headline:hover {
+            color: var(--color-teal-300);
+        }
+
+        .news-badge {
+            display: inline-block;
+            padding: var(--space-4) var(--space-12);
+            background: rgba(59, 130, 246, 0.2);
+            color: var(--color-accent-blue);
+            border-radius: var(--radius-sm);
+            font-size: var(--font-size-xs);
+            font-weight: var(--font-weight-semibold);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+        }
+
+        .news-summary-text {
+            color: var(--color-text-muted);
+            margin-bottom: var(--space-20);
+            line-height: 1.7;
+            font-size: var(--font-size-base);
+        }
+
+        .perplexity-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-8);
+            padding: var(--space-10) var(--space-20);
+            background: linear-gradient(135deg, var(--color-teal-500) 0%, var(--color-accent-blue) 100%);
+            color: var(--color-white);
+            border: none;
+            border-radius: var(--radius-base);
+            font-size: var(--font-size-sm);
+            font-weight: var(--font-weight-semibold);
+            cursor: pointer;
+            transition: all var(--duration-fast) var(--ease-standard);
+            text-decoration: none;
+            box-shadow: 0 2px 8px rgba(16, 185, 129, 0.3);
+        }
+
+        .perplexity-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);
+        }
+
+        /* Portfolio Tabs */
+        .portfolio-tabs {
+            display: flex;
+            gap: var(--space-4);
+            margin-bottom: var(--space-24);
+            border-bottom: 2px solid rgba(59, 130, 246, 0.2);
+            flex-wrap: wrap;
+        }
+
+        .tab {
+            padding: var(--space-12) var(--space-24);
+            background: rgba(30, 41, 59, 0.5);
+            border: none;
+            color: var(--color-text-muted);
+            font-size: var(--font-size-base);
+            font-weight: var(--font-weight-semibold);
+            cursor: pointer;
+            border-radius: var(--radius-base) var(--radius-base) 0 0;
+            transition: all var(--duration-fast) var(--ease-standard);
+            border-bottom: 3px solid transparent;
+        }
+
+        .tab:hover {
+            color: var(--color-text-primary);
+            background: rgba(30, 41, 59, 0.8);
+        }
+
+        .tab.active {
+            color: var(--color-teal-300);
+            background: rgba(59, 130, 246, 0.1);
+            border-bottom-color: var(--color-teal-300);
+        }
+
+        /* Portfolio Table */
+        .portfolio-content {
+            display: none;
+        }
+
+        .portfolio-content.active {
+            display: block;
+        }
+
+        .portfolio-table-wrapper {
+            background: linear-gradient(135deg, rgba(30, 41, 59, 0.8) 0%, rgba(51, 65, 85, 0.6) 100%);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .portfolio-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .portfolio-table thead {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.15) 0%, rgba(16, 185, 129, 0.1) 100%);
+        }
+
+        .portfolio-table th {
+            padding: var(--space-16) var(--space-12);
+            text-align: left;
+            font-size: var(--font-size-sm);
+            font-weight: var(--font-weight-bold);
+            color: var(--color-teal-300);
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            border-right: 1px solid rgba(59, 130, 246, 0.1);
+            white-space: nowrap;
+        }
+
+        .portfolio-table th:last-child {
+            border-right: none;
+        }
+
+        .portfolio-table td {
+            padding: var(--space-16) var(--space-12);
+            border-top: 1px solid rgba(51, 65, 85, 0.5);
+            border-right: 1px solid rgba(51, 65, 85, 0.3);
+            vertical-align: top;
+        }
+
+        .portfolio-table td:last-child {
+            border-right: none;
+        }
+
+        .portfolio-table tbody tr {
+            transition: all var(--duration-fast) var(--ease-standard);
+        }
+
+        .portfolio-table tbody tr:nth-child(even) {
+            background: rgba(15, 23, 42, 0.3);
+        }
+
+        .portfolio-table tbody tr:hover {
+            background: rgba(59, 130, 246, 0.08);
+            transform: scale(1.005);
+        }
+
+        .ticker-link {
+            color: var(--color-teal-300);
+            font-weight: var(--font-weight-bold);
+            font-size: var(--font-size-base);
+            text-decoration: none;
+            transition: all var(--duration-fast) var(--ease-standard);
+            display: inline-block;
+        }
+
+        .ticker-link:hover {
+            color: var(--color-teal-400);
+            transform: translateX(2px);
+        }
+
+        .asset-name {
+            color: var(--color-text-primary);
+            font-weight: var(--font-weight-medium);
+        }
+
+        .change-cell {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-8);
+        }
+
+        .change-value {
+            font-weight: var(--font-weight-bold);
+            font-size: var(--font-size-base);
+        }
+
+        .change-positive {
+            color: var(--color-success);
+        }
+
+        .change-negative {
+            color: var(--color-error);
+        }
+
+        .change-news {
+            font-size: var(--font-size-xs);
+            color: var(--color-text-muted);
+            line-height: 1.5;
+            padding: var(--space-6) var(--space-8);
+            background: rgba(59, 130, 246, 0.05);
+            border-radius: var(--radius-sm);
+            border-left: 2px solid rgba(59, 130, 246, 0.3);
+        }
+
+        .catalyst-cell {
+            font-size: var(--font-size-sm);
+            line-height: 1.6;
+            font-weight: var(--font-weight-medium);
+            padding: var(--space-8);
+            background: rgba(59, 130, 246, 0.08);
+            border-radius: var(--radius-sm);
+            border-left: 3px solid;
+        }
+
+        .catalyst-positive {
+            border-left-color: var(--color-success);
+            color: var(--color-success-light);
+        }
+
+        .catalyst-negative {
+            border-left-color: var(--color-error);
+            color: var(--color-error-light);
+        }
+
+        .catalyst-neutral {
+            border-left-color: var(--color-accent-blue);
+            color: var(--color-text-muted);
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: var(--space-16);
+            }
+
+            .header {
+                padding: var(--space-16) var(--space-20);
+            }
+
+            .header h1 {
+                font-size: var(--font-size-2xl);
+            }
+
+            .section-title {
+                font-size: var(--font-size-xl);
+            }
+
+            .section-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: var(--space-8);
+            }
+
+            .portfolio-table-wrapper {
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+
+            .portfolio-table {
+                min-width: 800px;
+            }
+
+            .portfolio-table th,
+            .portfolio-table td {
+                padding: var(--space-12) var(--space-8);
+                font-size: var(--font-size-xs);
+            }
+
+            .news-headline {
+                font-size: var(--font-size-base);
+            }
+
+            .news-card {
+                padding: var(--space-16);
+            }
+
+            .change-news {
+                font-size: 10px;
+            }
+
+            .catalyst-cell {
+                font-size: var(--font-size-xs);
+            }
+        }
+
+        /* Loading Animation */
+        .loading {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border: 2px solid var(--color-gray-400);
+            border-top-color: var(--color-teal-300);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Scrollbar Styling for Premium Look */
+        ::-webkit-scrollbar {
+            width: 10px;
+            height: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(30, 41, 59, 0.5);
+            border-radius: var(--radius-sm);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, var(--color-teal-500) 0%, var(--color-accent-blue) 100%);
+            border-radius: var(--radius-sm);
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(135deg, var(--color-teal-400) 0%, var(--color-accent-blue) 100%);
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <h1>Premium Financial Dashboard</h1>
+    </header>
+
+    <div class="container">
+        <!-- Global News Section -->
+        <section class="section">
+            <div class="section-header">
+                <h2 class="section-title">🌍 Global News</h2>
+                <div class="last-updated">
+                    <span class="update-indicator"></span>
+                    <span id="global-news-time">Last updated: --:-- --</span>
+                </div>
+            </div>
+            <div class="news-grid" id="global-news"></div>
+        </section>
+
+        <!-- US Stock Market News Section -->
+        <section class="section">
+            <div class="section-header">
+                <h2 class="section-title">📈 US Stock Market News</h2>
+                <div class="last-updated">
+                    <span class="update-indicator"></span>
+                    <span id="market-news-time">Last updated: --:-- --</span>
+                </div>
+            </div>
+            <div class="news-grid" id="market-news"></div>
+        </section>
+
+        <!-- Portfolio Tracker Section -->
+        <section class="section">
+            <div class="section-header">
+                <h2 class="section-title">📊 My Portfolio</h2>
+                <div class="last-updated">
+                    <span class="update-indicator"></span>
+                    <span id="portfolio-time">Real-time updates active</span>
+                </div>
+            </div>
+
+            <div class="portfolio-tabs">
+                <button class="tab active" data-tab="stocks">Stocks (13)</button>
+                <button class="tab" data-tab="etfs">ETFs (6)</button>
+                <button class="tab" data-tab="crypto">Cryptocurrencies (3)</button>
+            </div>
+
+            <div id="stocks" class="portfolio-content active">
+                <div class="portfolio-table-wrapper">
+                    <table class="portfolio-table">
+                        <thead>
+                            <tr>
+                                <th>Ticker</th>
+                                <th>Name</th>
+                                <th>Today's Move</th>
+                                <th>Yesterday</th>
+                                <th>1-Month</th>
+                                <th>Today's Catalyst</th>
+                            </tr>
+                        </thead>
+                        <tbody id="stocks-body"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="etfs" class="portfolio-content">
+                <div class="portfolio-table-wrapper">
+                    <table class="portfolio-table">
+                        <thead>
+                            <tr>
+                                <th>Ticker</th>
+                                <th>Name</th>
+                                <th>Today's Move</th>
+                                <th>Yesterday</th>
+                                <th>1-Month</th>
+                                <th>Today's Catalyst</th>
+                            </tr>
+                        </thead>
+                        <tbody id="etfs-body"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="crypto" class="portfolio-content">
+                <div class="portfolio-table-wrapper">
+                    <table class="portfolio-table">
+                        <thead>
+                            <tr>
+                                <th>Ticker</th>
+                                <th>Name</th>
+                                <th>Today's Move</th>
+                                <th>Yesterday</th>
+                                <th>1-Month</th>
+                                <th>Today's Catalyst</th>
+                            </tr>
+                        </thead>
+                        <tbody id="crypto-body"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mexico News Section -->
+        <section class="section">
+            <div class="section-header">
+                <h2 class="section-title">🇲🇽 Mexico News</h2>
+                <div class="last-updated">
+                    <span class="update-indicator"></span>
+                    <span id="mexico-news-time">Last updated: --:-- --</span>
+                </div>
+            </div>
+            <div class="news-grid" id="mexico-news"></div>
+        </section>
+
+        <!-- Technology News Section -->
+        <section class="section">
+            <div class="section-header">
+                <h2 class="section-title">💻 Technology News</h2>
+                <div class="last-updated">
+                    <span class="update-indicator"></span>
+                    <span id="tech-news-time">Last updated: --:-- --</span>
+                </div>
+            </div>
+            <div class="news-grid" id="tech-news"></div>
+        </section>
+
+        <!-- Real Estate News Section -->
+        <section class="section">
+            <div class="section-header">
+                <h2 class="section-title">🏢 Real Estate News</h2>
+                <div class="last-updated">
+                    <span class="update-indicator"></span>
+                    <span id="realestate-news-time">Last updated: --:-- --</span>
+                </div>
+            </div>
+            <div class="news-grid" id="realestate-news"></div>
+        </section>
+    </div>
+
+    <script>
+        // Application Data
+        const appData = {
+            news: {
+                global: [
+                    {
+                        headline: "Former Vice President Dick Cheney Dies at 84",
+                        summary: "Former U.S. Vice President Dick Cheney, a defining figure in American politics and defense policy spanning decades, has passed away at age 84. His death marks the end of a significant era in the nation's political history. Cheney served as Vice President under George W. Bush from 2001 to 2009 and had prior roles including Secretary of Defense under President George H.W. Bush.",
+                        perplexity_query: "Dick Cheney death November 2025",
+                        category: "GLOBAL"
+                    },
+                    {
+                        headline: "Typhoon Kalmaegi Kills 26 in Philippines",
+                        summary: "At least 26 people have been killed and tens of thousands displaced as Typhoon Kalmaegi struck central Philippines with destructive winds and heavy rains. This is the 20th tropical cyclone to impact the Philippines this year, highlighting the region's vulnerability to severe weather. Authorities are conducting rescue operations and assessing damage across multiple provinces.",
+                        perplexity_query: "Typhoon Kalmaegi Philippines November 2025",
+                        category: "GLOBAL"
+                    },
+                    {
+                        headline: "Trump Threatens Military Action in Nigeria",
+                        summary: "President Trump threatened deployment of U.S. military troops to Nigeria over claims of persecution of Christians, while simultaneously refusing to rule out potential military strikes in Venezuela. The statements have sparked international diplomatic discussions and raised concerns about potential U.S. military interventions in the region. Administration officials are clarifying the exact scope of these potential actions.",
+                        perplexity_query: "Trump Nigeria military threat 2025",
+                        category: "GLOBAL"
+                    },
+                    {
+                        headline: "Israel Military Lawyer Arrested in Scandal",
+                        summary: "Israel's former top military lawyer Maj Gen Yifat Tomer-Yerushalmi was arrested as a scandal deepens. The arrest follows the release of a leaked video allegedly showing abuse of a Palestinian detainee. The incident has raised serious questions about military conduct and accountability within Israeli defense forces.",
+                        perplexity_query: "Israel military lawyer scandal November 2025",
+                        category: "GLOBAL"
+                    },
+                    {
+                        headline: "Government Shutdown Ties Record for Longest in U.S. History",
+                        summary: "The ongoing U.S. government shutdown has tied the record for the longest shutdown ever recorded in American history, with most economic data releases halted for over a month. This has created significant disruptions to federal services and delayed critical economic indicators that markets depend on. The shutdown continues to pose risks to both government operations and economic data availability.",
+                        perplexity_query: "US government shutdown November 2025 duration",
+                        category: "GLOBAL"
+                    }
+                ],
+                us_market: [
+                    {
+                        headline: "Palantir Stock Drops Despite Strong Q3 Earnings Beat",
+                        summary: "Palantir (PLTR) fell 9% on Tuesday despite reporting record Q3 revenue of $1.18 billion (up 63% year-over-year). The company beat earnings expectations with adjusted EPS of $0.21 versus $0.17 expected, and provided strong Q4 guidance of $1.2B+ revenue. However, investors grew skeptical about the company's 230x P/E valuation, significantly higher than the 35 P/E of Big Tech. Analysts now question whether valuations can sustain amid market volatility and AI hype cycle concerns. The stock has surged 170% this year but faces valuation risk according to Jefferies analyst Brent Thill.",
+                        perplexity_query: "Palantir PLTR earnings November 2025",
+                        category: "MARKET"
+                    },
+                    {
+                        headline: "Amazon Surges to Record High on $38B OpenAI Cloud Deal",
+                        summary: "Amazon (AMZN) jumped 4.1% to record closing high after announcing a landmark 7-year, $38 billion cloud services agreement with OpenAI for AWS infrastructure. This deal represents one of the largest cloud commitments in history and positions AWS as a critical partner in the AI boom. The market interpreted this as validation of Amazon's cloud dominance and a vote of confidence in AWS's ability to serve the most demanding AI workloads. Analysts are raising earnings estimates, with Mizuho maintaining an Outperform rating and 7.21% upside to target price of $272.",
+                        perplexity_query: "Amazon OpenAI AWS deal November 2025",
+                        category: "MARKET"
+                    },
+                    {
+                        headline: "Goldman Sachs and Morgan Stanley CEOs Warn of Market Pullback",
+                        summary: "Top Wall Street bank CEOs from Goldman Sachs and Morgan Stanley publicly warned that equity markets could face a 10-20% drawdown in the next 12-24 months. These warnings sparked Tuesday's broad tech-led selloff, with investors suddenly questioning the sustainability of the AI-driven rally that has dominated markets since late 2024. The CEO comments represent a notable shift in tone from Wall Street's generally bullish posture and suggest increasing caution among institutional investors. The statements have prompted a reassessment of risk positioning across major funds.",
+                        perplexity_query: "Goldman Sachs market correction warning 2025",
+                        category: "MARKET"
+                    },
+                    {
+                        headline: "Bitcoin Falls Below $100K for First Time Since June",
+                        summary: "Bitcoin dipped to $99,966 (just below $100,000), falling below the $100,000 psychological level for the first time since late June as crypto markets shed $1.08 billion in liquidations. This represents a significant technical breakdown for the world's largest cryptocurrency, which had been holding above $100K as a key support level. The decline was triggered by a combination of factors including a suspected $1 billion whale sale, government shutdown concerns, and broader risk-averse sentiment from equity markets. Ethereum similarly fell, breaking critical support levels and turning negative for the year.",
+                        perplexity_query: "Bitcoin price November 2025 100000",
+                        category: "MARKET"
+                    },
+                    {
+                        headline: "Tech Stocks Lead Market Decline on AI Valuation Concerns",
+                        summary: "The Nasdaq dropped over 2% as investors questioned the sustainability of the AI rally that has driven markets higher over the past year. The S&P 500 fell 1.2% with over 300 stocks closing in red, indicating weak market breadth and broad-based selling pressure. Investors are growing concerned that valuations for many AI-related companies have become stretched and unsustainable. The selloff suggests a potential shift from 'risk-on' to 'risk-off' sentiment, with investors rotating out of growth stocks and into more defensive positions. Market analysts see this as a potential correction after months of steady gains.",
+                        perplexity_query: "stock market decline November 4 2025",
+                        category: "MARKET"
+                    }
+                ],
+                mexico: [
+                    {
+                        headline: "Uruapan Mayor Carlos Manzo Assassinated at Day of the Dead Festival",
+                        summary: "Carlos Manzo, Uruapan's anti-crime mayor known as the 'Mexican Bukele' for his hardline stance against organized crime, was assassinated Saturday evening while holding his son at a Day of the Dead event. The 40-year-old mayor was shot seven times by masked assailants in front of hundreds of people. His bold public security approach had made him a national figure, though it put him at odds with President Sheinbaum's more measured cartel-fighting strategy.",
+                        perplexity_query: "Mexico mayor assassination Uruapan November 2025",
+                        category: "MEXICO"
+                    },
+                    {
+                        headline: "Mexico's Economy Contracts 0.2% Annually in Q3, First Since 2021",
+                        summary: "Mexico's economy contracted 0.2% in the third quarter from a year earlier—the first annual contraction since the pandemic recovery began. The industrial sector, which includes manufacturing and construction, shrank 2.9%, marking its fourth consecutive quarterly decline. Global uncertainty, weak domestic consumption, lower government infrastructure spending, and declining remittances are weighing on growth. The contraction raises recession concerns despite non-manufacturing entering expansion territory.",
+                        perplexity_query: "Mexico economy contraction Q3 2025",
+                        category: "MEXICO"
+                    },
+                    {
+                        headline: "Manufacturing Sector Contraction Eases but Remains Challenged",
+                        summary: "Mexico's manufacturing sector contracted for the 19th consecutive month in October, but at a slower pace. The PMI rose to 47.2 from 46.0 in September, suggesting deceleration is becoming 'less pronounced.' USMCA renegotiation discussions beginning with the U.S. and Canada by July 2026 create uncertainty. Non-manufacturing PMI entered expansion territory at 50.4, signaling possible turning point in services and trade sectors after 10 months of contraction.",
+                        perplexity_query: "Mexico manufacturing PMI October 2025",
+                        category: "MEXICO"
+                    },
+                    {
+                        headline: "Mexico's Exports Hit All-Time High in September at $56.48 Billion",
+                        summary: "Manufacturing propelled Mexico's exports to an all-time high of $56.48 billion in September, a 13.8% annual increase. Mexico is on track to set a new record for annual export revenue in 2025, potentially exceeding $600 billion for only the second time ever. Non-automotive manufacturing exports jumped 23.9%, as Mexico benefits from comparative advantage under USMCA framework, largely exempt from U.S. tariffs.",
+                        perplexity_query: "Mexico exports record September 2025",
+                        category: "MEXICO"
+                    },
+                    {
+                        headline: "Cartel Violence: 13 Dead in Sinaloa Shootout with Authorities",
+                        summary: "Thirteen suspected drug cartel members died in a Monday shootout with authorities in Sinaloa state, Mexico's most cartel-plagued region. Four suspects were arrested and nine kidnapping victims freed. The clash highlighted ongoing violence from the Sinaloa Cartel's internal conflict, which has killed at least 1,700 people over the past year following 'El Mayo' Zambada's capture and extradition to the U.S.",
+                        perplexity_query: "Mexico Sinaloa cartel violence November 2025",
+                        category: "MEXICO"
+                    }
+                ],
+                tech: [
+                    {
+                        headline: "OpenAI Signs $38 Billion 7-Year Cloud Deal with Amazon AWS",
+                        summary: "OpenAI has signed a monumental $38 billion cloud computing agreement with Amazon Web Services (AWS), its first major partnership with a leading cloud provider. The deal gives OpenAI extensive access to Nvidia GPUs to power training for future AI models and sustain global demand. The collaboration marks a major strategic move for Amazon, positioning AWS as a direct rival to Microsoft Azure and Google Cloud in the AI infrastructure race.",
+                        perplexity_query: "OpenAI Amazon AWS deal 2025",
+                        category: "TECH"
+                    },
+                    {
+                        headline: "Microsoft Inks $9.7 Billion Cloud Pact with Australian IREN",
+                        summary: "Microsoft has finalized a $9.7 billion cloud services agreement with Australian data center operator IREN, expanding global capacity to meet skyrocketing AI demand. The deal supports Microsoft's infrastructure for Copilot and Azure AI. With IREN's focus on renewable energy, the agreement signals a push toward greener AI data centers. Supply chain constraints and geopolitical tensions remain potential risks as the AI arms race accelerates.",
+                        perplexity_query: "Microsoft IREN cloud deal 2025",
+                        category: "TECH"
+                    },
+                    {
+                        headline: "Nvidia Adds $100 Billion in Market Value Amid AI Stock Rally",
+                        summary: "Nvidia's shares surged, adding nearly $100 billion in market capitalization over just a few days, driven by renewed investor optimism and unrelenting AI demand. The rally underscores Nvidia's unmatched position as the hardware backbone of the global AI ecosystem. Despite valuation concerns, Nvidia's momentum remains strong as hyperscalers from Asia to the Middle East double down on GPU procurement for AI and autonomous vehicles.",
+                        perplexity_query: "Nvidia stock market value November 2025",
+                        category: "TECH"
+                    },
+                    {
+                        headline: "Xanadu Quantum Computing Firm to Go Public via $3.6 Billion SPAC",
+                        summary: "Canadian quantum computing firm Xanadu is going public through a $3.6 billion SPAC merger, securing a Nasdaq listing and capital to advance its photonic quantum processors. The technology is designed to solve optimization and simulation problems beyond classical computing, potentially impacting finance and climate modeling. While the SPAC marks investor confidence, analysts warn the field remains early-stage with significant technical challenges ahead.",
+                        perplexity_query: "Xanadu quantum computing SPAC 2025",
+                        category: "TECH"
+                    },
+                    {
+                        headline: "Lambda Lands Multi-Billion-Dollar AI Deal with Microsoft",
+                        summary: "AI infrastructure startup Lambda has struck a multi-billion-dollar partnership with Microsoft to supply Nvidia-powered GPU clusters supporting Azure's growing machine learning workloads. The deal positions Lambda as vital in Microsoft's cloud AI expansion. As AI workloads surge, the partnership underscores deepening ties between hyperscalers and GPU-focused startups, though experts warn of persistent chip bottlenecks and environmental costs.",
+                        perplexity_query: "Lambda Microsoft AI deal 2025",
+                        category: "TECH"
+                    }
+                ],
+                real_estate: [
+                    {
+                        headline: "First-Time Home Buyer Share Falls to Historic Low of 21%",
+                        summary: "The share of first-time home buyers has dropped to a record low of 21%, while the median age of first-time buyers continues rising. The National Association of REALTORS' 2025 Profile reveals a 'tale of two cities'—equity-rich, all-cash buyers are at an all-time high while cash-strapped first-timers struggle to enter. High mortgage rates (averaging 6.156% for 30-year fixed) and low affordability are the primary culprits keeping new buyers on the sidelines.",
+                        perplexity_query: "US first-time home buyers 2025",
+                        category: "REALESTATE"
+                    },
+                    {
+                        headline: "Commercial Real Estate Deals Slow 5% Growth; Quality Over Quantity",
+                        summary: "Commercial real estate deal velocity has significantly slowed in 2025, with only 5% growth in total dollar value compared to 2024 as of Q3. 'Flight to quality' is the dominant trend—average transaction size rose to $12.7 million while deals under $100 million stagnated. The hotel sector faces particular headwinds from economic uncertainty, though office and retail are attracting investor interest as conversion opportunities emerge.",
+                        perplexity_query: "commercial real estate market 2025",
+                        category: "REALESTATE"
+                    },
+                    {
+                        headline: "Hotels Lead Residential Conversions, Capturing 37% of Market",
+                        summary: "Hotels have become the most-used form of real estate for residential conversions, now capturing 37% of apartment conversions in 2024, surpassing office spaces at 24%. The trend reflects both the ease and availability of hotel-to-housing conversion opportunities. This shift is reshaping urban real estate markets as developers pivot from traditional office-to-residential conversions to capitalize on the hotel sector's current vulnerability.",
+                        perplexity_query: "hotel residential conversion 2025",
+                        category: "REALESTATE"
+                    },
+                    {
+                        headline: "U.S. Housing Market Frozen at Subdued 3% Growth; Mortgage Rates Stable",
+                        summary: "The U.S. housing market is expected to remain largely frozen through 2025 with subdued growth of 3% or less. Existing home sales remain exceptionally low despite inventory creeping back up. New homes for sale are at 481K (highest since 2007), speculative homes at 385K (highest since 2008), both roughly 50%/40% above long-term averages. The 'golden handcuffs' phenomenon—homeowners locked into pandemic-era rates—continues constraining market activity.",
+                        perplexity_query: "US housing market 2025 outlook",
+                        category: "REALESTATE"
+                    },
+                    {
+                        headline: "Canadian Interest in U.S. Real Estate Cools; Miami-Dade Tops International Demand",
+                        summary: "International home shopping activity edged down slightly in Q3 2025, led by a cooling of Canadian interest in U.S. properties. Miami-Dade remains the top destination for international buyers at 8.4% of market activity. Proposed 'gold' and 'platinum visa' programs may draw high-net-worth buyers to luxury markets, while H-1B visa restrictions could dampen demand in tech hubs like Austin and San Jose.",
+                        perplexity_query: "international real estate demand 2025",
+                        category: "REALESTATE"
+                    }
+                ]
+            },
+            portfolio: {
+                stocks: [
+                    { ticker: "AMZN", name: "Amazon", dailyChange: -1.84, yesterdayChange: 4.10, monthlyChange: 12.96, 
+                      todayNews: "Tech selloff on AI valuation concerns amid market pullback",
+                      yesterdayNews: "$38B OpenAI AWS deal announced", 
+                      monthlyNews: "Earnings revised up 5.55%, Q3 beat expectations",
+                      todayMovers: "Weak with market; defensive position after strong rally" },
+                    { ticker: "DIS", name: "Disney", dailyChange: -0.5, yesterdayChange: -0.3, monthlyChange: 3.2, 
+                      todayNews: "Streaming sector pressured by market-wide selloff",
+                      yesterdayNews: "Hulu + Live TV merger with FuboTV finalized", 
+                      monthlyNews: "Q4 earnings expected Nov 13; analyst bullish",
+                      todayMovers: "Cautious; awaiting Q4 earnings report" },
+                    { ticker: "AAPL", name: "Apple", dailyChange: -1.2, yesterdayChange: 0.4, monthlyChange: 5.8, 
+                      todayNews: "Tech sector decline; analyst caution on resistance",
+                      yesterdayNews: "iPhone 17 demand strong; Services revenue record", 
+                      monthlyNews: "Free cash flow up 10.8% YoY to $99B; price target $325",
+                      todayMovers: "Resilient but caught in tech selloff" },
+                    { ticker: "GOOGL", name: "Alphabet", dailyChange: -2.1, yesterdayChange: 0.8, monthlyChange: 8.5, 
+                      todayNews: "Tech sector weakness; AI capex skepticism",
+                      yesterdayNews: "Cloud AI investments driving momentum", 
+                      monthlyNews: "DOJ trial resolution seen as positive for Big Tech",
+                      todayMovers: "Under pressure in broad selloff" },
+                    { ticker: "SPOT", name: "Spotify", dailyChange: 3.5, yesterdayChange: 1.2, monthlyChange: 15.2, 
+                      todayNews: "Positive despite mixed Q4 guidance; defying selloff",
+                      yesterdayNews: "Q3 earnings beat: 3.78 EPS vs 2.25 expected", 
+                      monthlyNews: "Gross margins 50bps above guidance at 31.6%",
+                      todayMovers: "Momentum plays out; investors rewarding profitability" },
+                    { ticker: "BRK.B", name: "Berkshire Hathaway", dailyChange: 0.3, yesterdayChange: 0.5, monthlyChange: 2.1, 
+                      todayNews: "Defensive holding; market resilience amid selloff",
+                      yesterdayNews: "Q3 operating profit up 17%", 
+                      monthlyNews: "Continued dividend strength; stable cash position",
+                      todayMovers: "Flight to quality supports price" },
+                    { ticker: "NFLX", name: "Netflix", dailyChange: -0.8, yesterdayChange: -0.2, monthlyChange: 6.7, 
+                      todayNews: "Streaming concerns; content spend outlook questioned",
+                      yesterdayNews: "10-for-1 stock split approved by board", 
+                      monthlyNews: "Upgraded to Outperform; 1350 price target",
+                      todayMovers: "Flat; split news offset by sector weakness" },
+                    { ticker: "PLTR", name: "Palantir", dailyChange: -9.2, yesterdayChange: -8.5, monthlyChange: 25.4, 
+                      todayNews: "Valuation collapse on 230x P/E; analyst downgrade",
+                      yesterdayNews: "Q3 revenue 1.18B; US commercial +121%", 
+                      monthlyNews: "Up 170% YTD; traded at 300x P/E ratio",
+                      todayMovers: "Major selloff despite earnings beat" },
+                    { ticker: "META", name: "Meta", dailyChange: -2.5, yesterdayChange: -1.1, monthlyChange: 4.2, 
+                      todayNews: "Capex without revenue path triggers selloff",
+                      yesterdayNews: "Q3 EPS 7.25 beat; 71B capex guidance", 
+                      monthlyNews: "25B bond offering for AI infrastructure",
+                      todayMovers: "AI investment skepticism outweighs earnings" },
+                    { ticker: "HOOD", name: "Robinhood", dailyChange: -3.8, yesterdayChange: -2.1, monthlyChange: -2.5, 
+                      todayNews: "Crypto crash with Bitcoin below 100K",
+                      yesterdayNews: "Crypto trading volume declined", 
+                      monthlyNews: "Crypto sector weakness pressures retail flows",
+                      todayMovers: "Significant decline; tied to crypto selloff" },
+                    { ticker: "BABA", name: "Alibaba", dailyChange: -1.5, yesterdayChange: 0.6, monthlyChange: 7.3, 
+                      todayNews: "Asia tech weakness; shutdown concerns",
+                      yesterdayNews: "China stimulus measures support sentiment", 
+                      monthlyNews: "China easing cycle benefits large cap tech",
+                      todayMovers: "Caught in global selloff despite China support" },
+                    { ticker: "C", name: "Citigroup", dailyChange: -0.6, yesterdayChange: -0.4, monthlyChange: 1.8, 
+                      todayNews: "Bank leaders warn of market pullback",
+                      yesterdayNews: "Banking sector caution on loan growth", 
+                      monthlyNews: "Financial sector mixed; CEO warnings",
+                      todayMovers: "Defensive; financial sector uncertainty" },
+                    { ticker: "PTON", name: "Peloton", dailyChange: -2.3, yesterdayChange: -1.5, monthlyChange: -8.5, 
+                      todayNews: "Consumer discretionary weakness",
+                      yesterdayNews: "Subscriber churn remains elevated", 
+                      monthlyNews: "Fitness sector headwinds",
+                      todayMovers: "Structural decline; macro headwinds" }
+                ],
+                etfs: [
+                    { ticker: "TQQQ", name: "ProShares UltraPro QQQ", dailyChange: -6.2, yesterdayChange: 1.5, monthlyChange: 18.5, 
+                      todayNews: "Nasdaq down 2%; triple leverage amplifies",
+                      yesterdayNews: "Nasdaq up on tech strength", 
+                      monthlyNews: "Leveraged play on tech rally; up 18%",
+                      todayMovers: "Sharp decline; leveraged tech exposure" },
+                    { ticker: "SPY", name: "S&P 500 ETF", dailyChange: -1.2, yesterdayChange: 0.2, monthlyChange: 4.3, 
+                      todayNews: "1.2% decline; 300+ stocks in red",
+                      yesterdayNews: "Broad market gains on tech", 
+                      monthlyNews: "S&P 500 near all-time highs",
+                      todayMovers: "Broad selloff; market pullback underway" },
+                    { ticker: "QQQ", name: "Invesco QQQ", dailyChange: -2.1, yesterdayChange: 0.5, monthlyChange: 6.8, 
+                      todayNews: "Tech rout on AI valuation concerns",
+                      yesterdayNews: "Amazon OpenAI deal drives tech", 
+                      monthlyNews: "Tech sector +6.8% for month",
+                      todayMovers: "Pullback amid profit-taking" },
+                    { ticker: "BIZD", name: "VanEck BDC Income ETF", dailyChange: -0.3, yesterdayChange: -0.1, monthlyChange: 1.2, 
+                      todayNews: "Defensive; yielding income attracts flows",
+                      yesterdayNews: "BDC sector steady", 
+                      monthlyNews: "Income-focused; rate uncertainty",
+                      todayMovers: "Stable; defensive dividend play" },
+                    { ticker: "XLF", name: "Financial Select Sector", dailyChange: -0.5, yesterdayChange: -0.3, monthlyChange: 2.5, 
+                      todayNews: "Goldman Sachs, Morgan Stanley warn",
+                      yesterdayNews: "Bank CEO warnings on market", 
+                      monthlyNews: "Financial sector mixed performance",
+                      todayMovers: "Caution from leaders pressures sector" },
+                    { ticker: "IWC", name: "iShares Microcap ETF", dailyChange: -1.8, yesterdayChange: -0.9, monthlyChange: -1.5, 
+                      todayNews: "Small-cap weakness; slowdown fears",
+                      yesterdayNews: "Small-cap weakness", 
+                      monthlyNews: "Economic concerns weigh",
+                      todayMovers: "Down with market; limited catalysts" }
+                ],
+                crypto: [
+                    { ticker: "BTC", name: "Bitcoin", dailyChange: -5.0, yesterdayChange: -1.3, monthlyChange: -8.3, 
+                      todayNews: "1B whale sale; below 100K support",
+                      yesterdayNews: "Fell below 100K; liquidations", 
+                      monthlyNews: "First negative October in 6 years",
+                      todayMovers: "Major reversal; broken support" },
+                    { ticker: "ETH", name: "Ethereum", dailyChange: -12.2, yesterdayChange: -3.3, monthlyChange: -29.96, 
+                      todayNews: "Below 3500; DeFi exploit fears",
+                      yesterdayNews: "Turned negative for 2025", 
+                      monthlyNews: "Down 30% for month",
+                      todayMovers: "Sharp reversal; erasing gains" },
+                    { ticker: "SOL", name: "Solana", dailyChange: -8.5, yesterdayChange: -4.5, monthlyChange: -15.2, 
+                      todayNews: "Crypto crash; market risk-off",
+                      yesterdayNews: "Crypto market extreme fear", 
+                      monthlyNews: "Down 15% for month",
+                      todayMovers: "Steeper decline; growth crypto hit" }
+                ]
+            }
+        };
+
+        // Utility Functions
+        function formatTime() {
+            const now = new Date();
+            let hours = now.getHours();
+            const minutes = now.getMinutes();
+            const ampm = hours >= 12 ? 'PM' : 'AM';
+            hours = hours % 12;
+            hours = hours ? hours : 12;
+            const minutesStr = minutes < 10 ? '0' + minutes : minutes;
+            return `${hours}:${minutesStr} ${ampm}`;
+        }
+
+        function formatPercentage(value) {
+            const sign = value >= 0 ? '+' : '';
+            return `${sign}${value.toFixed(2)}%`;
+        }
+
+        function getChangeClass(value) {
+            return value >= 0 ? 'change-positive' : 'change-negative';
+        }
+
+        // Render News Section (Auto-expanded)
+        function renderNews(newsArray, containerId) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            container.innerHTML = newsArray.map((item, index) => `
+                <div class="news-card" data-index="${index}">
+                    <div class="news-header">
+                        <a href="https://www.perplexity.ai/search?q=${encodeURIComponent(item.perplexity_query)}" 
+                           target="_blank" 
+                           rel="noopener noreferrer" 
+                           class="news-headline">
+                            ${item.headline}
+                        </a>
+                        <span class="news-badge">${item.category}</span>
+                    </div>
+                    <p class="news-summary-text">${item.summary}</p>
+                    <a href="https://www.perplexity.ai/search?q=${encodeURIComponent(item.perplexity_query)}" 
+                       target="_blank" 
+                       rel="noopener noreferrer" 
+                       class="perplexity-btn">
+                        Read More on Perplexity →
+                    </a>
+                </div>
+            `).join('');
+        }
+
+        // Get catalyst class based on daily change
+        function getCatalystClass(dailyChange) {
+            if (dailyChange > 0) return 'catalyst-positive';
+            if (dailyChange < -1) return 'catalyst-negative';
+            return 'catalyst-neutral';
+        }
+
+        // Render Portfolio Table with New Column Order
+        function renderPortfolio(assets, bodyId, assetType) {
+            const tbody = document.getElementById(bodyId);
+            tbody.innerHTML = assets.map((asset, index) => {
+                const tickerUrl = assetType === 'crypto' 
+                    ? `https://www.perplexity.ai/page/${asset.name.toLowerCase()}`
+                    : `https://www.perplexity.ai/page/${asset.ticker}`;
+                
+                return `
+                    <tr>
+                        <td>
+                            <a href="${tickerUrl}" 
+                               target="_blank" 
+                               rel="noopener noreferrer" 
+                               class="ticker-link">
+                                ${asset.ticker}
+                            </a>
+                        </td>
+                        <td class="asset-name">${asset.name}</td>
+                        <td>
+                            <div class="change-cell">
+                                <span class="change-value ${getChangeClass(asset.dailyChange)}">
+                                    ${formatPercentage(asset.dailyChange)}
+                                </span>
+                                <span class="change-news">${asset.todayNews}</span>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="change-cell">
+                                <span class="change-value ${getChangeClass(asset.yesterdayChange)}">
+                                    ${formatPercentage(asset.yesterdayChange)}
+                                </span>
+                                <span class="change-news">${asset.yesterdayNews}</span>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="change-cell">
+                                <span class="change-value ${getChangeClass(asset.monthlyChange)}">
+                                    ${formatPercentage(asset.monthlyChange)}
+                                </span>
+                                <span class="change-news">${asset.monthlyNews}</span>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="catalyst-cell ${getCatalystClass(asset.dailyChange)}">
+                                ${asset.todayMovers}
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+
+
+        // Tab Switching
+        function initTabs() {
+            const tabs = document.querySelectorAll('.tab');
+            const contents = document.querySelectorAll('.portfolio-content');
+            
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const target = tab.dataset.tab;
+                    
+                    tabs.forEach(t => t.classList.remove('active'));
+                    contents.forEach(c => c.classList.remove('active'));
+                    
+                    tab.classList.add('active');
+                    document.getElementById(target).classList.add('active');
+                });
+            });
+        }
+
+        // Update Timestamps
+        function updateTimestamps() {
+            const time = formatTime();
+            const timeElements = [
+                'global-news-time',
+                'market-news-time',
+                'mexico-news-time',
+                'tech-news-time',
+                'realestate-news-time'
+            ];
+            timeElements.forEach(id => {
+                const element = document.getElementById(id);
+                if (element) {
+                    element.textContent = `Last updated: ${time}`;
+                }
+            });
+        }
+
+        // Initialize App
+        function initApp() {
+            // Render all separate news sections
+            renderNews(appData.news.global, 'global-news');
+            renderNews(appData.news.us_market, 'market-news');
+            renderNews(appData.news.mexico, 'mexico-news');
+            renderNews(appData.news.tech, 'tech-news');
+            renderNews(appData.news.real_estate, 'realestate-news');
+            
+            // Render portfolio sections
+            renderPortfolio(appData.portfolio.stocks, 'stocks-body', 'stock');
+            renderPortfolio(appData.portfolio.etfs, 'etfs-body', 'etf');
+            renderPortfolio(appData.portfolio.crypto, 'crypto-body', 'crypto');
+            
+            // Initialize tabs
+            initTabs();
+            
+            // Update timestamps
+            updateTimestamps();
+            
+            // Update timestamps every 60 seconds
+            setInterval(updateTimestamps, 60000);
+        }
+
+        // Start the app when DOM is ready
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initApp);
+        } else {
+            initApp();
+        }
+    </script>
+</body>
+</html>
